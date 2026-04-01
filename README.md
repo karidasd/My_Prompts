@@ -11,7 +11,7 @@
 ---
 
 ## 📖 Περιγραφή
-Μια ολοκληρωμένη βιβλιοθήκη με **100+ εξειδικευμένα prompts** για LLMs (Gemini, ChatGPT, Claude). Κάθε prompt είναι σχεδιασμένο με την τεχνική **Chain-of-Thought** και περιλαμβάνει συγκεκριμένους ρόλους και περιορισμούς για μέγιστη ακρίβεια.
+Μια ολοκληρωμένη βιβλιοθήκη με **125+ εξειδικευμένα prompts** για LLMs (Gemini, ChatGPT, Claude). Κάθε prompt είναι σχεδιασμένο με την τεχνική **Chain-of-Thought** και περιλαμβάνει συγκεκριμένους ρόλους και περιορισμούς για μέγιστη ακρίβεια.
 
 ## 🗂️ Κατηγορίες Prompts
 
@@ -21,6 +21,7 @@
 | ✍️ **Content** | SEO Articles, Newsletters & Copywriting | 25 | [Browse](./2_Content_Creation) |
 | 📱 **Social Media** | Viral Hooks, LinkedIn & Threads | 25 | [Browse](./3_Social_Media) |
 | 📊 **Business** | SWOT, Marketing Plans & Strategies | 25 | [Browse](./4_Business_Marketing) |
+| 🎨 **Images** | Midjourney & DALL-E Prompts | 25 | [Browse](./5_Image_Generation) |
 
 ---
 

@@ -1,64 +1,43 @@
 #!/bin/bash
 
-# Καθαρισμός και προετοιμασία
-rm -rf 1_Coding 2_Content_Creation 3_Social_Media 4_Business_Marketing
-mkdir -p 1_Coding 2_Content_Creation 3_Social_Media 4_Business_Marketing
+# Δημιουργία του 5ου φακέλου
+mkdir -p 5_Image_Generation
 
-echo "🚀 Ξεκινάω τη δημιουργία 100 επαγγελματικών prompts... Περίμενε λίγο."
+echo "🎨 Προσθέτω 25 Επαγγελματικά Image Prompts..."
 
-# --- ΛΙΣΤΕΣ ΘΕΜΑΤΩΝ ΓΙΑ ΚΑΘΕ ΚΑΤΗΓΟΡΙΑ ---
-coding_topics=("Refactoring" "Bug_Hunter" "Unit_Testing" "SQL_Optimizer" "Security_Audit" "API_Design" "Documentation" "React_Expert" "Python_Automation" "Docker_Setup" "Architecture_Review" "CSS_Wizard" "Data_Science" "GitHub_Actions" "Mobile_Dev" "Legacy_Code" "Algorithm_Expert" "Microservices" "Cloud_Deploy" "Regex_Master" "Code_Review" "Interface_Design" "Performance_Tuning" "Library_Selection" "Career_Coach")
+# Λίστα θεμάτων για Εικόνες
+image_topics=("Photorealistic_Portrait" "Minimalist_Logo" "Cyberpunk_Cityscape" "Isometric_Room" "Product_Photography" "3D_Character_Design" "Architectural_Viz" "Watercolor_Landscape" "App_UI_UX_Design" "Vintage_Poster" "Macro_Nature" "Anatomical_Sketch" "Luxury_Interior" "Sci-Fi_Vehicle" "Matte_Painting" "Pop_Art_Style" "Jewelry_CloseUp" "Flat_Illustration" "Double_Exposure" "Oil_Painting_Master" "Game_Environment" "Fashion_Editorial" "Surreal_Concept" "Typographic_Art" "Low_Poly_World")
 
-content_topics=("SEO_Article" "Email_Marketing" "Ghostwriting" "YouTube_Script" "Newsletter" "Sales_Copy" "Storytelling" "Ebook_Outline" "Press_Release" "Product_Description" "White_Paper" "Landing_Page" "Creative_Writing" "Technical_Writing" "Case_Study" "Speech_Writing" "Blog_Strategy" "Grammar_Fixer" "Podcast_Intro" "Translation_Pro" "Ad_Copy" "Tagline_Gen" "Interview_Prep" "Crisis_Comm" "Book_Review")
-
-social_topics=("Viral_Hooks" "LinkedIn_Authority" "Instagram_Growth" "Twitter_Threads" "TikTok_Trends" "Content_Calendar" "Bio_Optimization" "Engagement_Hacks" "Community_Manager" "Ad_Targeting" "Influencer_Pitch" "Hashtag_Strategy" "Video_Captions" "Brand_Voice" "Contest_Ideas" "DM_Sales" "Pinterest_SEO" "Analytics_Report" "User_Generated" "Trend_Analysis" "Meme_Marketing" "Webinar_Promo" "FB_Group_Growth" "Social_Audit" "Crisis_Response")
-
-business_topics=("SWOT_Analysis" "Marketing_Plan" "Cold_Email" "Startup_Pitch" "Competitor_Research" "Pricing_Strategy" "Customer_Persona" "Market_Entry" "Business_Model" "Growth_Hacking" "Sales_Funnel" "Partnership_Pitch" "Financial_Advice" "Negotiation_Pro" "Time_Management" "Brand_Identity" "Risk_Assessment" "HR_Policies" "Executive_Summary" "E-commerce_Strategy" "B2B_Sales" "Retention_Plan" "Investor_Update" "Product_Launch" "Legal_Basics")
-
-# --- ΣΥΝΑΡΤΗΣΗ ΔΗΜΙΟΥΡΓΙΑΣ ΑΡΧΕΙΟΥ ---
-create_prompt() {
+# Συνάρτηση δημιουργίας αρχείου εικόνας
+create_image_prompt() {
     local path=$1
     local title=$2
-    local cat_name=$3
     cat <<EOT > "$path"
-# 🚀 Professional $cat_name: ${title//_/ }
+# 🎨 Image Generation: ${title//_/ }
 
-**Role:** Expert Senior Specialist in $cat_name
-**Framework:** Chain-of-Thought & Persona-Driven Prompting
-
----
-
-### 🎯 Objective
-Βελτιστοποιημένη οδηγία για την εργασία: **${title//_/ }**.
-
-### 📝 The Professional Prompt
-"Ενέργησε ως κορυφαίος εμπειρογνώμονας στον τομέα του $cat_name. 
-**Πλαίσιο:** Θέλω να ολοκληρώσεις την εργασία '${title//_/ }' με τα εξής κριτήρια:
-
-1. **Ανάλυση:** Πρώτα, εξέτασε τις παραμέτρους {{parameters}}.
-2. **Δομή:** Χρησιμοποίησε τη μορφή {{format}} για το αποτέλεσμα.
-3. **Ποιότητα:** Δώσε έμφαση σε {{priority - π.χ. ταχύτητα, λεπτομέρεια, δημιουργικότητα}}.
-
-**Δεδομένα Εισόδου:**
-{{input_data}}
-
-**Περιορισμοί:**
-- Μην χρησιμοποιήσεις {{avoid}}.
-- Το ύφος πρέπει να είναι {{tone}}.
-
-Απάντησε βήμα-βήμα για να διασφαλίσεις την ακρίβεια."
+**Tools:** Midjourney | DALL-E 3 | Stable Diffusion
+**Style:** Professional Aesthetic
 
 ---
+
+### 📝 The Professional Image Prompt
+"**Subject:** {{detailed_description_of_subject}}
+**Style:** ${title//_/ }, professional photography, 8k resolution, highly detailed.
+**Lighting:** {{cinematic_lighting / soft_studio_glow}}
+**Composition:** {{wide_angle / macro_close_up}}
+**Technical:** --ar 16:9 --v 6.0 --stylize 250"
+
+---
+### 💡 Pro Tip
+Για το Midjourney, προσθέστε παραμέτρους στο τέλος όπως \`--no text\` για να αποφύγετε γράμματα ή \`--chaos 10\` για πιο δημιουργικά αποτελέσματα.
+
 [⬅️ Επιστροφή στο Μενού](../README.md)
 EOT
 }
 
-# --- ΕΚΤΕΛΕΣΗ LOOP ΓΙΑ 100 ΑΡΧΕΙΑ ---
+# Loop για τα 25 αρχεία εικόνων
 for i in {0..24}; do
-    create_prompt "1_Coding/prompt_$((i+1))_${coding_topics[$i]}.md" "${coding_topics[$i]}" "Coding"
-    create_prompt "2_Content_Creation/prompt_$((i+1))_${content_topics[$i]}.md" "${content_topics[$i]}" "Content"
-    create_prompt "3_Social_Media/prompt_$((i+1))_${social_topics[$i]}.md" "${social_topics[$i]}" "Social_Media"
-    create_prompt "4_Business_Marketing/prompt_$((i+1))_${business_topics[$i]}.md" "${business_topics[$i]}" "Business"
+    create_image_prompt "5_Image_Generation/prompt_$((i+1))_${image_topics[$i]}.md" "${image_topics[$i]}"
 done
 
-echo "✅ Η βιβλιοθήκη ενημερώθηκε με 100 ΔΙΑΦΟΡΕΤΙΚΑ prompts!"
+echo "✅ Ο 5ος φάκελος δημιουργήθηκε με επιτυχία!"
